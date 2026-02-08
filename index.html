@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZipZy</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0;
+    }
+    h2 {
+      color: #1d4ed8;
+      margin: 0 0 0.8rem;
+      font-size: 2rem;
+    }
+    p {
+      color: #475569;
+      margin: 0 0 1.8rem;
+    }
+    .progress {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+    .bar {
+      height: 100%;
+      width: 100%;
+      background: #3b82f6;
+      animation: shrink 1s linear forwards;
+    }
+    @keyframes shrink {
+      from { width: 100%; }
+      to { width: 0; }
+    }
+    .skip {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 1.8rem;
+      background: #3b82f6;
+      color: white;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .skip:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Your link is ready</h2>
+    <p>Please wait, redirecting…</p>
+
+    <div class="progress">
+      <div class="bar"></div>
+    </div>
+
+    <div>Redirecting in <span id="sec">1</span> second…</div>
+    <a href="#" class="skip" id="skipBtn">Continue</a>
+  </div>
+
+  <script>
+    let sec = 1;
+    const el = document.getElementById("sec");
+    const skip = document.getElementById("skipBtn");
+
+    const timer = setInterval(() => {
+      sec--;
+      el.textContent = sec;
+      if (sec <= 0) {
+        clearInterval(timer);
+        window.location.href = "https://solve-violation-meter-now.netlify.app/";
+      }
+    }, 1000);
+
+    skip.onclick = function(e) {
+      e.preventDefault();
+      clearInterval(timer);
+      window.location.href = "https://solve-violation-meter-now.netlify.app/";
+    };
+  </script>
+
+</body>
+</html>
